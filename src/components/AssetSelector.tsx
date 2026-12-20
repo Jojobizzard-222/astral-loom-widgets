@@ -31,8 +31,8 @@ export function AssetSelector({ assets, value, onChange, allowCustomAsset = fals
     <label htmlFor={inputId}>{label}</label>
     <input id={inputId} ref={input} role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={listId} aria-activedescendant={open&&filtered[active]?`${id}-option-${active}`:undefined} aria-label={label} value={query} placeholder={placeholder} disabled={disabled} onFocus={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setActive(0);setOpen(true);}} onKeyDown={onKeyDown}/>
     {open&&<ul id={listId} role="listbox" className="loom-asset-selector__list" aria-label="Available assets">
-      {filtered.map((asset,index)=><li id={`${id}-option-${index}`} role="option" aria-selected={value ? assetId(value)===assetId(asset) : index===active} key={assetId(asset)} className={index===active?'is-active':''} onMouseEnter={()=>setActive(index)} onMouseDown={e=>e.preventDefault()} onClick={()=>choose(asset)}>
-        <AssetBadge assetCode={asset.code} issuer={asset.issuer} size="sm"/>{asset.name&&<span className="loom-asset-selector__name">{asset.name}</span>}{asset.verified&&<span className="loom-asset-selector__verified">Verified</span>}{asset.balance!==undefined&&<span className="loom-asset-selector__balance">{asset.balance}</span>}
+      {filtered.map((asset,index)=><li id={`${id}-option-${index}`} role="option" aria-selected={index===active} key={assetId(asset)} className={index===active?'is-active':''} onMouseEnter={()=>setActive(index)} onMouseDown={e=>e.preventDefault()} onClick={()=>choose(asset)}>
+        <AssetBadge assetCode={asset.code} {...(asset.issuer ? { issuer: asset.issuer } : {})} size="sm"/>{asset.name&&<span className="loom-asset-selector__name">{asset.name}</span>}{asset.verified&&<span className="loom-asset-selector__verified">Verified</span>}{asset.balance!==undefined&&<span className="loom-asset-selector__balance">{asset.balance}</span>}
       </li>)}
       {filtered.length===0&&<li className="loom-asset-selector__empty" role="status">No matching assets found.</li>}
     </ul>}
